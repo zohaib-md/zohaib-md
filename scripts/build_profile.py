@@ -377,7 +377,7 @@ def render_hero(data: dict, mode: str) -> str:
     <text x="72" y="{INFO_Y + 104}" font-family="{FONT_MONO}" font-size="11.5" fill="{t["text_body"]}">agent harnesses &amp; MCP pipelines @ Hyperzod</text>
 
     <text x="24" y="{INFO_Y + 127}" font-family="{FONT_MONO}" font-size="10" fill="{t["dim"]}" letter-spacing="0.08em">EDU</text>
-    <text x="72" y="{INFO_Y + 127}" font-family="{FONT_MONO}" font-size="11.5" fill="{t["text_body"]}">B.Tech IT, AKGEC (2023–2027 · 8.1 CGPA)</text>
+    <text x="72" y="{INFO_Y + 127}" font-family="{FONT_MONO}" font-size="11.5" fill="{t["text_body"]}">B.Tech Information Technology · 2027</text>
 
     <!-- Identity Right 2x2 Bento Cells -->
     <!-- Cell TL -->
