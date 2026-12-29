@@ -1,72 +1,80 @@
+<div align="center">
+
 # Mohammad Zohaib
 
-**Undergraduate Researcher & Systems Engineer** — Agentic AI, Harness Engineering & On-Device ML  
-B.Tech in Information Technology, Ajay Kumar Garg Engineering College (2023–2027) · Software Development Intern, [Hyperzod](https://www.hyperzod.com)
+**Systems & Agentic AI Engineer · Undergraduate Researcher**  
+B.Tech IT, AKGEC *(2023–2027)* &nbsp;·&nbsp; Intern @ [Hyperzod](https://www.hyperzod.com) &nbsp;·&nbsp; ex-Android Lead @ Lettrblack
 
 [Website](https://mohdzohaib.com) &nbsp;·&nbsp; [Writing](https://mzohaib.hashnode.dev) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/mohammad-zohaib-279794204/) &nbsp;·&nbsp; [X](https://x.com/zohaib_kt) &nbsp;·&nbsp; [Email](mailto:zohaibmohammad88@gmail.com)
 
----
+</div>
 
-I study how **environmental constraints, deterministic harnesses, and systems architecture** make AI agents reliable in production and on resource-constrained hardware. My work sits at the intersection of multi-agent orchestration, empirical agent safety benchmarks, and on-device machine learning.
+<br/>
 
-### Research Interests
-
-- **Agent Harness Engineering & Execution Safety** — Isolating the effect of capability-restricted tools, permission boundaries, and verification gates from prompt-level instructions.
-- **Event-Driven Multi-Agent Systems** — Durable state, deterministic execution budgets, MCP tool boundaries, and multi-tenant isolation in production agent runtimes.
-- **Edge & On-Device Machine Learning** — Low-footprint vision and language systems running locally under strict memory, latency, and privacy constraints.
-
----
-
-### Selected Research & Benchmarks
-
-**[Ratchet](https://github.com/zohaib-md/ratchet)** — *Harness Constraints vs. Prompt Rules in Autonomous Agents*  
-Controlled empirical benchmark evaluating a fixed model across 10 sealed filesystem cleanup scenarios under four progressively stricter harness configurations (`V0` raw tools → `V1` prompt rules → `V2` permission-gated tools + dry-run → `V3` mandatory verification). Across 150 trials, catastrophic failures dropped from **10/60 (17%)** in `V0` to **0/30** in `V1`–`V3` while preserving **70–73%** task completion.
-
-**[MiniSeek](https://github.com/zohaib-md/Miniseek)** — *Local-First Deterministic AI Agent Laboratory*  
-Offline agent runtime engineered for Apple Silicon (M1, 8 GB unified memory) with zero third-party framework dependencies. Built entirely on the Python standard library to study deterministic harness behavior on edge hardware (**138 passing unit and integration tests**).
-
-**A Lightweight MobileNetV3 Classifier for Pediatric Pneumonia Screening on Chest Radiographs** *(Manuscript, 2026)*  
-Feasibility study of head-only transfer learning (66.9K trainable / 1.83M total parameters; 7.3 MB; 16.3 ms CPU inference) on the Kermany pediatric radiograph benchmark (5,856 images). Reports sensitivity (**99.74%**, 95% Wilson CI: 98.6–99.96%) alongside specificity (**20.5%** at default 0.5 threshold), CPU latency comparisons against ResNet-18, DenseNet-121, and ShuffleNetV2, and calibration requirements for low-resource clinics.
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/snapshot-ascii-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/snapshot-ascii-light.svg">
+    <img alt="Mohammad Zohaib ASCII snapshot" src="assets/snapshot-ascii-dark.svg" width="96%">
+  </picture>
+</div>
 
 ---
 
-### Selected Systems & Open Source
+### Research & Selected Systems
 
-| System | Description | Stack |
+| Work | Summary | Domain |
 | :--- | :--- | :--- |
-| **[Orchestra](https://github.com/zohaib-md/orchestra)** | Event-driven multi-agent orchestration engine built from scratch with centralized routing, isolated execution, and durable state. | TypeScript |
-| **[ai-explainer](https://github.com/zohaib-md/ai-explainer)** | Interactive, scroll-driven visual explainer tracing how an autoregressive LLM generates a response end-to-end. | JavaScript |
-| **[Jobbie](https://github.com/zohaib-md/jobbie)** | Privacy-first local CLI and agent skill for structured résumé onboarding, ATS keyword-gap evaluation, and application workflows (MIT). | JavaScript, CLI |
-| **[UXRay](https://github.com/zohaib-md/UXRay)** | System-wide Android `AccessibilityService` HUD flagging manipulative UI dark patterns while excluding password and payment fields. | Kotlin, Android |
-| **[JevPhishGuard](https://github.com/zohaib-md/JevPhishGuard)** | On-device SMS phishing classifier applying local OTP masking before batched structured inference. | Kotlin, Android |
-| **[AvatarX](https://github.com/zohaib-md/AvatarX)** | Real-time on-device body tracking and digital identity application using MediaPipe and ML Kit. | Kotlin, Compose, ML |
-| **[inbox-triage-agent](https://github.com/zohaib-md/inbox-triage-agent)** | Policy-constrained SaaS support triage agent built with Google ADK for human-in-the-loop drafting (10/10 evaluation suite passing). | Python, Google ADK |
+| **[Ratchet](https://github.com/zohaib-md/ratchet)** | Controlled agent-safety benchmark across 10 sealed scenarios (150 trials: `17% → 0%` catastrophic failures from `V0` to `V1–V3`). | Harness Eval · Python |
+| **[MiniSeek](https://github.com/zohaib-md/Miniseek)** | Local-first deterministic AI agent lab for Apple Silicon (8 GB); pure Python stdlib, zero dependencies, 138 passing tests. | Edge Agents · Python |
+| **Pediatric CXR Screening** *(Manuscript)* | Lightweight MobileNetV3-Small head-only transfer study (`1.83M` params, `7.3 MB`, `16.3 ms` CPU) on 5,856 Kermany radiographs. | Medical ML · PyTorch |
+| **[Orchestra](https://github.com/zohaib-md/orchestra)** | Event-driven multi-agent orchestration runtime with centralized routing, isolated execution, and durable state. | Agent Runtime · TS |
+| **[ai-explainer](https://github.com/zohaib-md/ai-explainer)** | Scroll-driven visual explainer tracing autoregressive LLM generation step-by-step. | Interactive ML · JS |
+| **[UXRay](https://github.com/zohaib-md/UXRay)** · **[JevPhishGuard](https://github.com/zohaib-md/JevPhishGuard)** | Privacy-preserving Android safety tools: system-wide dark-pattern HUD and local OTP-masking SMS phishing classifier. | On-Device · Kotlin |
+| **[Jobbie](https://github.com/zohaib-md/jobbie)** | Local-first CLI & agent skill for résumé analysis and ATS keyword-gap checks (MIT). | Agent Tooling · CLI |
 
 ---
 
-### Experience & Education
+### Background & Writing
 
-- **Software Development Intern (Agentic AI & Integrations)** — [Hyperzod](https://www.hyperzod.com) *(Jun 2026 – Present)*  
-  Architecting multi-tenant MCP servers, unified provider integration contracts (Zoho, Mailchimp, Bird), self-healing OAuth token refresh, per-provider rate limiting, and SSE / Redis Pub/Sub orchestration pipelines.
-- **Android Developer Head** — Lettrblack *(Mar 2025 – Jun 2026)*  
-  Led a 5-engineer Android and backend team shipping Clean Architecture Jetpack Compose clients backed by Spring Boot and PostgreSQL across authentication, wallet, streak, and content modules.
-- **B.Tech, Information Technology** — Ajay Kumar Garg Engineering College *(2023 – 2027 · CGPA: 8.1/10)*  
-  Selected for **AI Mobile Hackathon 2026** (Google for Developers & JetBrains); participant, **Google Solution Challenge 2025**.
+- **Hyperzod** *(2026–Present)* — Multi-tenant MCP servers, unified OAuth/rate-limited integrations, and SSE / Redis Pub/Sub agent pipelines.
+- **Lettrblack** *(2025–2026)* — Led a 5-engineer Android & Backend team shipping Jetpack Compose + Spring Boot/PostgreSQL modules.
+- **Writing** — [Architecture Behind AI Agents](https://mzohaib.hashnode.dev/beyond-the-model-understanding-the-architecture-behind-ai-agents) · [The Secret Life of a Web Page (8-Part Browser Internals Series)](https://mzohaib.hashnode.dev/part-8-of-the-secret-life-of-a-web-page-many-tabs-one-browser-and-why-one-crash-doesn-t-kill-them-all)
+- **Recognition** — Selected, AI Mobile Hackathon 2026 *(Google for Developers & JetBrains)* · Google Solution Challenge 2025
 
 ---
 
-### Selected Writing
+### Telemetry
 
-- [Beyond the Model: Understanding the Architecture Behind AI Agents](https://mzohaib.hashnode.dev/beyond-the-model-understanding-the-architecture-behind-ai-agents) — *Hashnode*
-- [The Secret Life of a Web Page (8-Part Systems Series)](https://mzohaib.hashnode.dev/part-8-of-the-secret-life-of-a-web-page-many-tabs-one-browser-and-why-one-crash-doesn-t-kill-them-all) — Browser multi-process architecture, JS engines, layout, and rendering pipelines
+<div align="center">
+<table>
+<tr>
+<td width="50%" align="center" valign="middle">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/radar-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/radar-light.svg">
+  <img src="assets/radar-dark.svg" width="420" alt="Skill radar">
+</picture>
+</td>
+<td width="50%" align="center" valign="middle">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/radar-langs-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/radar-langs-light.svg">
+  <img src="assets/radar-langs-dark.svg" width="420" alt="Language distribution radar">
+</picture>
+</td>
+</tr>
+</table>
 
----
+<br/>
 
-### Technical Foundations
+<img src="assets/metrics.isocalendar.svg" width="82%" alt="3D isometric contribution calendar">
 
-| Area | Technologies |
-| :--- | :--- |
-| **AI & Agent Systems** | Multi-Agent Orchestration, MCP Servers, Tool-Calling (ReAct) Runtimes, Harness Engineering, Evals, PyTorch, MediaPipe |
-| **Languages** | Python, Kotlin, Java, TypeScript, JavaScript, SQL, PHP |
-| **Backend & Systems** | Django / DRF, Laravel, Node.js, PostgreSQL, Redis (Caching, Pub/Sub), SSE, OAuth2, Rate Limiting, Multi-Tenancy |
-| **Mobile & Frontend** | Android SDK, Jetpack Compose, Clean Architecture, Hilt DI, RoomDB, Next.js, Vue.js, Docker, GitHub Actions |
+<br/><br/>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/zohaib-md/zohaib-md/output/github-contribution-grid-snake-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/zohaib-md/zohaib-md/output/github-contribution-grid-snake.svg">
+  <img src="https://raw.githubusercontent.com/zohaib-md/zohaib-md/output/github-contribution-grid-snake-dark.svg" alt="Contribution graph snake" width="96%">
+</picture>
+</div>
