@@ -615,28 +615,42 @@ def vis_orchestra(mode: str) -> str:
     return "".join(els)
 
 
-def vis_cxr(mode: str) -> str:
-    """Dithered parameter & CPU latency comparison for Pediatric CXR MobileNetV3-Small paper."""
+def vis_ai_explainer(mode: str) -> str:
+    """Dithered autoregressive LLM inference pipeline + next-token probability bars."""
     t = THEMES[mode]
     y0 = 30
     els = [
-        f'<text x="16" y="{y0 + 18}" font-family="{FONT_MONO}" font-size="9.5" fill="{t["dim"]}">KERMANY BENCHMARK (5,856 CXR) · MODEL FOOTPRINT</text>',
+        f'<text x="16" y="{y0 + 18}" font-family="{FONT_MONO}" font-size="9.5" fill="{t["dim"]}">AUTOREGRESSIVE INFERENCE · NEXT-TOKEN DISTRIBUTION</text>',
     ]
-    # Horizontal dithered bars (log-normalized visual widths)
-    rows = [
-        ("MobileNetV3-S", "1.83M · 16.3ms", 42, t["accent"], True),
-        ("DenseNet-121", "7.98M · server", 100, t["dim"], False),
-        ("Inception-V3", "23.8M · cloud", 154, t["dim"], False),
-        ("VGG-16", "138.0M · gpu", 204, t["dim"], False),
-    ]
-    for i, (name, meta, bw, col, is_ours) in enumerate(rows):
-        ry = y0 + 30 + i * 19
+    # Mini pipeline pills along top
+    stages = [("TOKENIZE", 16, 68), ("EMBED", 96, 54), ("ATTEND", 162, 60), ("SOFTMAX", 234, 66), ("SAMPLE", 312, 60)]
+    sy = y0 + 28
+    for idx, (lbl, sx, sw) in enumerate(stages):
+        is_hi = idx in (2, 3)
         els.append(
-            f'<text x="16" y="{ry + 10}" font-family="{FONT_MONO}" font-size="9.5" font-weight="{"600" if is_ours else "400"}" fill="{t["text"] if is_ours else t["muted"]}">{name}</text>'
+            f'<rect x="{sx}" y="{sy}" width="{sw}" height="18" rx="3" fill="{t["bg"]}" stroke="{t["accent"] if is_hi else t["border"]}" stroke-width="1"/>'
         )
-        els.append(dither_bar_block(108, ry + 1, bw, 11, col, density=0.95 if is_ours else 0.55, step=3.6))
         els.append(
-            f'<text x="{108 + bw + 8}" y="{ry + 10}" font-family="{FONT_MONO}" font-size="9" fill="{t["accent"] if is_ours else t["dim"]}">{meta}</text>'
+            f'<text x="{sx + sw / 2:.1f}" y="{sy + 12}" text-anchor="middle" font-family="{FONT_MONO}" font-size="8.5" font-weight="{"600" if is_hi else "400"}" fill="{t["accent"] if is_hi else t["muted"]}">{lbl}</text>'
+        )
+        if idx < len(stages) - 1:
+            nx = stages[idx + 1][1]
+            els.append(f'<line x1="{sx + sw + 2}" y1="{sy + 9}" x2="{nx - 2}" y2="{sy + 9}" stroke="{t["dim"]}" stroke-width="1"/>')
+
+    # Dithered top-k token probability bars below
+    tokens = [
+        ('"deterministic"', 0.64, 210, t["accent"], True),
+        ('"bounded"', 0.21, 92, t["accent_mid"], False),
+        ('"verifiable"', 0.10, 48, t["dim"], False),
+    ]
+    for i, (tok, prob, bw, col, is_top) in enumerate(tokens):
+        ry = y0 + 56 + i * 17
+        els.append(
+            f'<text x="16" y="{ry + 9}" font-family="{FONT_MONO}" font-size="9" font-weight="{"600" if is_top else "400"}" fill="{t["text"] if is_top else t["muted"]}">{tok}</text>'
+        )
+        els.append(dither_bar_block(122, ry + 1, bw, 10, col, density=0.95 if is_top else 0.65, step=3.6))
+        els.append(
+            f'<text x="{122 + bw + 8}" y="{ry + 9}" font-family="{FONT_MONO}" font-size="9" fill="{t["accent"] if is_top else t["dim"]}">p = {prob:.2f}</text>'
         )
 
     return "".join(els)
@@ -647,10 +661,10 @@ def render_index(mode: str) -> str:
     t = THEMES[mode]
     W = 860
     rows = [
-        ("ai-explainer", "Interactive scroll-driven visual explainer of autoregressive LLM inference", "JavaScript", "#f1e05a", "Dec 2026"),
         ("UXRay", "System-wide Android AccessibilityService HUD flagging manipulative UI dark patterns", "Kotlin", "#A97BFF", "Sep 2026"),
         ("JevPhishGuard", "On-device SMS phishing classifier applying local OTP masking prior to inference", "Kotlin", "#A97BFF", "Sep 2026"),
         ("jobbie", "Privacy-first local CLI & agent skill for résumé onboarding and keyword-gap checks", "JavaScript", "#f1e05a", "Nov 2026"),
+        ("inbox-triage", "Policy-constrained SaaS support triage agent built with Google ADK (10/10 evals)", "Python", "#3572A5", "Sep 2026"),
         ("AvatarX", "Real-time on-device body tracking and digital identity via MediaPipe & ML Kit", "Kotlin", "#A97BFF", "Jun 2026"),
         ("writing", "Architecture Behind AI Agents · The Secret Life of a Web Page (8-part browser series)", "Hashnode", t["accent"], "2026"),
     ]
@@ -767,17 +781,17 @@ def main() -> None:
             encoding="utf-8",
         )
 
-        (OUT_DIR / f"card-cxr-{mode}.svg").write_text(
+        (OUT_DIR / f"card-ai-explainer-{mode}.svg").write_text(
             render_card_shell(
                 mode,
                 "04",
-                "pediatric-cxr",
-                "manuscript · 2026",
-                vis_cxr(mode),
-                "Pediatric CXR Screening",
-                "Lightweight MobileNetV3-Small head-only transfer study",
-                "on 5,856 Kermany radiographs (7.3 MB, 99.74% sens.).",
-                [("FRAMEWORK", "PyTorch"), ("PARAMS", "1.83M"), ("CPU LATENCY", "16.3 ms")],
+                "ai-explainer",
+                "visual ml · interactive",
+                vis_ai_explainer(mode),
+                "ai-explainer",
+                "Interactive scroll-driven visual explainer tracing how",
+                "an autoregressive LLM generates one answer end-to-end.",
+                [("LANGUAGE", "JavaScript"), ("FORMAT", "Interactive"), ("TOPIC", "LLM Internals")],
             ),
             encoding="utf-8",
         )
