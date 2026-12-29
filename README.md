@@ -9,16 +9,6 @@ B.Tech IT, AKGEC *(2023–2027)* &nbsp;·&nbsp; Intern @ [Hyperzod](https://www.
 
 </div>
 
-<br/>
-
-<div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/snapshot-ascii-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="assets/snapshot-ascii-light.svg">
-    <img alt="Mohammad Zohaib ASCII snapshot" src="assets/snapshot-ascii-dark.svg" width="96%">
-  </picture>
-</div>
-
 ---
 
 ### Research & Selected Systems
